@@ -64,6 +64,7 @@ Claude Code.
 | 5 | Calendar | News | Always shows today's date |
 | 6 | Robot arm | Physical AI | Follows your cursor and waves when clicked |
 | 7 | Letter tray | Contact | |
+| 8 | Sideboard with a photo album | Photos | Albums; the covers are drawings until the photos arrive |
 | | Door | Back to the lobby | |
 
 A few details I'm fond of:

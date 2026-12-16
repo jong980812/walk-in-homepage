@@ -4,7 +4,7 @@ import { DOOR, ROOM, byId } from './config.js';
 import { std, rbox, add, rod, rng, TAU } from './util.js';
 import {
     plankTexture, whiteboardTexture, awardTexture, stickyTexture, spineTexture, envelopeTexture,
-    keyboardTexture, signTexture,
+    keyboardTexture, signTexture, albumPageTexture, framedPhotoTexture,
 } from './textures.js';
 
 export function buildRoom({ scene, world, register, entries }) {
@@ -363,6 +363,67 @@ export function buildRoom({ scene, world, register, entries }) {
             m.rotation.y = rot;
         });
         register(byId.contact, g);
+    }
+
+    /* ---------- hotspot: sideboard with the photo album → Photos ---------- */
+    {
+        const g = new THREE.Group();
+        g.position.set(-2.76, 0, -1.4);
+        g.rotation.y = Math.PI / 2;   // local +z faces the room, local +x runs toward the back wall
+        const navy = std(0x163a6b, { roughness: 0.6 }), wood = std(0xd6b27f, { roughness: 0.6 });
+        // low sideboard under the whiteboard
+        for (const x of [-0.58, 0.58]) for (const z of [-0.14, 0.14]) add(g, rbox(0.045, 0.09, 0.045, 0.008), navy, [x, 0.045, z]);
+        add(g, rbox(1.3, 0.44, 0.4, 0.015), std(0xf3f5f8), [0, 0.31, 0]);
+        add(g, rbox(1.36, 0.035, 0.44, 0.012), wood, [0, 0.5475, 0.005]);
+        for (const x of [-0.32, 0.32]) {
+            add(g, rbox(0.6, 0.37, 0.012, 0.006), std(0xfafbfc), [x, 0.31, 0.203]);
+            add(g, rbox(0.022, 0.13, 0.02, 0.008), navy, [x - Math.sign(x) * 0.25, 0.31, 0.216]);
+        }
+        const top = 0.565;
+
+        // the open album, propped against the wall
+        const album = new THREE.Group();
+        album.position.set(0.08, top, -0.085);
+        album.rotation.x = -0.36;
+        add(album, rbox(0.62, 0.38, 0.024, 0.008), std(0x8a5a3c, { roughness: 0.7 }), [0, 0.19, 0]);
+        const paper = std(0xf4ecdb);
+        for (const [sx, side] of [[-1, 'left'], [1, 'right']]) {
+            const page = std(0xffffff, { map: albumPageTexture(side), roughness: 0.7 });
+            add(album, new THREE.BoxGeometry(0.292, 0.35, 0.012), [paper, paper, paper, paper, page, paper], [sx * 0.148, 0.19, 0.017]);
+        }
+        add(album, new THREE.BoxGeometry(0.008, 0.37, 0.004), std(0xe2574c), [0.02, 0.185, 0.0245], { cast: false });   // ribbon bookmark
+        g.add(album);
+
+        // two more albums lying flat, with a camera on top
+        const lower = add(g, rbox(0.3, 0.04, 0.23, 0.008), std(0x2a63ad, { roughness: 0.65 }), [-0.43, top + 0.02, 0.03]);
+        lower.rotation.y = 0.14;
+        const upper = add(g, rbox(0.28, 0.04, 0.215, 0.008), std(0xe8b931, { roughness: 0.65 }), [-0.44, top + 0.06, 0.03]);
+        upper.rotation.y = -0.1;
+        const cam = new THREE.Group();
+        cam.position.set(-0.44, top + 0.08, 0.035);
+        cam.rotation.y = -0.45;   // lens turned toward whoever walks in
+        const body = std(0x1c2b3a, { roughness: 0.55 }), chrome = std(0xc9d1da, { roughness: 0.3, metalness: 0.5 });
+        add(cam, rbox(0.17, 0.085, 0.07, 0.012), body, [0, 0.0425, 0]);
+        add(cam, rbox(0.172, 0.024, 0.072, 0.008), chrome, [0, 0.094, 0]);
+        add(cam, rbox(0.05, 0.022, 0.045, 0.006), chrome, [0, 0.116, 0]);
+        add(cam, new THREE.CylinderGeometry(0.011, 0.011, 0.012, 16), std(0xe2574c), [0.058, 0.112, 0]);
+        const barrel = add(cam, new THREE.CylinderGeometry(0.036, 0.04, 0.05, 28), chrome, [-0.012, 0.043, 0.058]);
+        barrel.rotation.x = Math.PI / 2;
+        const glass = add(cam, new THREE.CylinderGeometry(0.027, 0.027, 0.004, 28), std(0x17325c, { roughness: 0.15, metalness: 0.3 }), [-0.012, 0.043, 0.0845], { cast: false });
+        glass.rotation.x = Math.PI / 2;
+        add(cam, rbox(0.03, 0.02, 0.006, 0.003), std(0xffffff, { roughness: 0.3 }), [0.058, 0.066, 0.036], { cast: false });
+        g.add(cam);
+
+        // one framed print
+        const frame = new THREE.Group();
+        frame.position.set(0.53, top, 0.04);
+        frame.rotation.set(-0.2, -0.3, 0, 'YXZ');
+        add(frame, rbox(0.17, 0.22, 0.018, 0.006), std(0xffffff, { roughness: 0.5 }), [0, 0.11, 0]);
+        add(frame, new THREE.PlaneGeometry(0.135, 0.185), std(0xffffff, { map: framedPhotoTexture(), roughness: 0.5 }), [0, 0.11, 0.0095], { cast: false });
+        const prop = add(frame, rbox(0.05, 0.16, 0.008, 0.003), std(0xd7dee7), [0, 0.075, -0.03]);
+        prop.rotation.x = 0.38;
+        g.add(frame);
+        register(byId.photos, g);
     }
 
     /* ---------- door → classic site ---------- */

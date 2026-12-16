@@ -18,6 +18,8 @@ export const HOTSPOTS = [
       anchor: [1.62, 1.5, -2.4],    target: [1.55, 1.22, -2.4],  dir: [0.5, 0.3, 1],    size: 0.64 },
     { id: 'contact',      label: 'Contact',      object: 'The letter tray',
       anchor: [-0.47, 1.06, -2.36], target: [-0.42, 0.88, -2.38], dir: [0.25, 0.65, 1], size: 0.5 },
+    { id: 'photos',       label: 'Photos',       object: 'The photo album',
+      anchor: [-2.7, 0.9, -0.74],  target: [-2.82, 0.8, -1.38],  dir: [1, 0.42, 0.3],  size: 0.72 },
 ];
 // side = where the always-on label sits next to its dot; desc = hover summary.
 const LABELS = {
@@ -28,6 +30,7 @@ const LABELS = {
     'news':         { side: 'top',   desc: 'Latest: 2 papers at NeurIPS 2026' },
     'physical-ai':  { side: 'right', desc: "What's next + my PhD search" },
     'contact':      { side: 'left',  desc: 'Email, GitHub, LinkedIn & CV' },
+    'photos':       { side: 'left',  desc: 'Albums · photos coming soon' },
 };
 HOTSPOTS.forEach((h, i) => { h.index = i; h.kind = 'panel'; Object.assign(h, LABELS[h.id]); });
 export const DOOR = { id: 'door', label: '← Lobby', kind: 'exit', side: 'top', desc: 'Step back out to the entrance',

@@ -1,6 +1,6 @@
 // 2D layer: chips, markers and the detail panel. Works even without WebGL.
 import { THREE } from './three.js';
-import { HOTSPOTS, DOOR, byId } from './config.js';
+import { HOTSPOTS, DOOR, byId, reduceMotion } from './config.js';
 
 const $ = (s) => document.querySelector(s);
 
@@ -68,6 +68,17 @@ export function measureLabels() {
     for (const m of markers) { m.lw = m.label.offsetWidth; m.lh = m.label.offsetHeight; }
 }
 
+// Beside an open panel the bar can be narrower than its chips; scroll the current one into view.
+let revealTimer;
+function revealChip() {
+    const b = chips.querySelector('[aria-current="true"]');
+    if (!b) return;
+    const r = b.getBoundingClientRect(), c = chips.getBoundingClientRect();
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    if (r.left < c.left + 6) chips.scrollBy({ left: r.left - c.left - 6, behavior });
+    else if (r.right > c.right - 6) chips.scrollBy({ left: r.right - c.right + 6, behavior });
+}
+
 export function openPanel(id) {
     const def = byId[id];
     if (!def) return;
@@ -91,6 +102,8 @@ export function openPanel(id) {
     panel.setAttribute('aria-hidden', 'false');
     body.classList.add('is-focused');
     chips.querySelectorAll('[data-id]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.id === id)));
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(revealChip, 480);  // after the bar has moved aside for the panel
     history.replaceState(null, '', `#${id}`);
     panelTitle.focus({ preventScroll: true });
     view.focus(def);

@@ -346,3 +346,116 @@ export function skyTexture(phase) {
         }
     });
 }
+
+// A placeholder snapshot: a tiny flat scene, drawn until real photos replace it.
+function snapshot(c, x, y, w, h, kind) {
+    c.save();
+    c.beginPath();
+    c.rect(x, y, w, h);
+    c.clip();
+    const sky = c.createLinearGradient(0, y, 0, y + h);
+    sky.addColorStop(0, kind === 'dusk' ? '#f3a37b' : '#bfe0f7');
+    sky.addColorStop(1, kind === 'dusk' ? '#fbd9c0' : '#eef7fd');
+    c.fillStyle = sky;
+    c.fillRect(x, y, w, h);
+    c.fillStyle = kind === 'dusk' ? '#fff1c9' : '#ffd98a';
+    c.beginPath(); c.arc(x + w * 0.76, y + h * 0.28, h * 0.13, 0, TAU); c.fill();
+    if (kind === 'sea') {
+        c.fillStyle = '#7fb1dc';
+        c.fillRect(x, y + h * 0.62, w, h * 0.38);
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.moveTo(x + w * 0.4, y + h * 0.25); c.lineTo(x + w * 0.56, y + h * 0.56); c.lineTo(x + w * 0.4, y + h * 0.56); c.fill();
+        c.fillStyle = '#e2574c';
+        c.beginPath(); c.moveTo(x + w * 0.26, y + h * 0.6); c.lineTo(x + w * 0.62, y + h * 0.6); c.lineTo(x + w * 0.55, y + h * 0.7); c.lineTo(x + w * 0.32, y + h * 0.7); c.fill();
+    } else if (kind === 'city' || kind === 'dusk') {
+        c.fillStyle = kind === 'dusk' ? '#5b4f6e' : '#8aa0b8';
+        [[0.04, 0.5, 0.16], [0.22, 0.36, 0.14], [0.38, 0.56, 0.18], [0.58, 0.42, 0.14], [0.74, 0.6, 0.22]].forEach(([bx, by, bw]) =>
+            c.fillRect(x + w * bx, y + h * by, w * bw, h));
+    } else if (kind === 'people') {
+        c.fillStyle = '#b9cfae';
+        c.fillRect(x, y + h * 0.72, w, h * 0.28);
+        [[0.3, '#163a6b'], [0.5, '#e2574c'], [0.7, '#e8b931']].forEach(([px, col]) => {
+            c.fillStyle = col;
+            roundRect(c, x + w * px - w * 0.07, y + h * 0.5, w * 0.14, h * 0.4, w * 0.05);
+            c.fill();
+            c.fillStyle = '#f6d9c0';
+            c.beginPath(); c.arc(x + w * px, y + h * 0.4, w * 0.065, 0, TAU); c.fill();
+        });
+    } else {
+        c.fillStyle = '#9fb8d0';
+        c.beginPath(); c.moveTo(x - 4, y + h); c.lineTo(x + w * 0.3, y + h * 0.42); c.lineTo(x + w * 0.52, y + h * 0.78);
+        c.lineTo(x + w * 0.68, y + h * 0.55); c.lineTo(x + w + 4, y + h); c.fill();
+        c.fillStyle = '#7fae86';
+        c.fillRect(x, y + h * 0.84, w, h * 0.16);
+    }
+    c.restore();
+}
+
+// One page of the open photo album: prints held by corner mounts, with handwritten captions.
+export function albumPageTexture(side) {
+    return canvasTex(512, 612, (c, W, H) => {
+        const r = rng(side === 'left' ? 31 : 47);
+        c.fillStyle = '#f4ecdb';
+        c.fillRect(0, 0, W, H);
+        // shade toward the spine
+        const g = c.createLinearGradient(side === 'left' ? W : 0, 0, side === 'left' ? W - 70 : 70, 0);
+        g.addColorStop(0, 'rgba(90, 70, 40, 0.22)');
+        g.addColorStop(1, 'rgba(90, 70, 40, 0)');
+        c.fillStyle = g;
+        c.fillRect(0, 0, W, H);
+
+        const print = (x, y, w, h, rot, kind, caption) => {
+            c.save();
+            c.translate(x + w / 2, y + h / 2);
+            c.rotate(rot);
+            c.fillStyle = 'rgba(60, 45, 25, 0.18)';
+            c.fillRect(-w / 2 + 4, -h / 2 + 6, w, h);
+            c.fillStyle = '#ffffff';
+            c.fillRect(-w / 2, -h / 2, w, h);
+            snapshot(c, -w / 2 + 12, -h / 2 + 12, w - 24, h - 24, kind);
+            c.fillStyle = '#2b2f36';   // corner mounts
+            for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+                c.beginPath();
+                c.moveTo(sx * (w / 2 + 3), sy * (h / 2 + 3));
+                c.lineTo(sx * (w / 2 - 22), sy * (h / 2 + 3));
+                c.lineTo(sx * (w / 2 + 3), sy * (h / 2 - 22));
+                c.fill();
+            }
+            if (caption) {
+                c.fillStyle = '#3a4a5c';
+                c.textAlign = 'center';
+                c.font = '500 34px Caveat';
+                c.fillText(caption, 0, h / 2 + 40);
+            }
+            c.restore();
+        };
+        if (side === 'left') {
+            c.fillStyle = '#163a6b';
+            c.font = '700 84px Caveat';
+            c.fillText('Photos', 56, 112);
+            c.strokeStyle = '#163a6b';
+            c.lineWidth = 5;
+            c.lineCap = 'round';
+            wobble(c, 56, 132, 276, 126, r, 3);
+            print(70, 190, 372, 258, -0.035, 'hills', 'somewhere nice');
+            c.fillStyle = '#e2574c';
+            c.font = '700 44px Caveat';
+            c.textAlign = 'left';
+            c.fillText('more coming soon!', 150, 566);
+            star(c, 118, 550, 20, 9, '#e8b931');
+        } else {
+            print(48, 54, 200, 160, 0.04, 'sea');
+            print(270, 70, 200, 160, -0.03, 'city');
+            print(60, 300, 390, 240, 0.02, 'people', 'the lab');
+        }
+    });
+}
+
+// The single print in the standing frame.
+export function framedPhotoTexture() {
+    return canvasTex(256, 336, (c, W, H) => {
+        c.fillStyle = '#ffffff';
+        c.fillRect(0, 0, W, H);
+        snapshot(c, 0, 0, W, H, 'dusk');
+    });
+}
