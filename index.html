@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&family=Caveat:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%231f4e8c%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2252%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22bold%22%3EJL%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="css/office.css?v=10">
+    <link rel="stylesheet" href="css/office.css?v=12">
 </head>
 <body>
 
@@ -407,22 +407,32 @@
 
     <template id="tpl-photos">
         <p class="p-lead">Conferences and events, newest first.</p>
-        <!-- One block per event, in step with EVENTS in photos.html on the classic site: the two or three
+        <!-- One block per event, in step with EVENTS in photos.html on the classic site: the
              photos from the top row there, side by side (640px copies in assets/img/photos/<event id>/;
              --r is each photo's width / height, so the row keeps their shapes). An event with no photos
-             yet is just its title line. The rest of an event's photos unfold on the classic site. -->
+             yet is just its title line. Top international conferences carry the .tier badge;
+             the emoji before a place is what that city is known for. The rest of an event's photos unfold on the classic site. -->
         <div class="events">
             <a class="event soon" href="https://jong980812.github.io/photos.html#neurips-2026" target="_blank" rel="noopener">
-                <span class="event-head"><b>NeurIPS 2026</b><span class="event-meta">2026.12 · coming soon</span></span>
+                <span class="event-head"><span class="event-name"><b>NeurIPS 2026</b><span class="tier">Top conference</span></span><span class="event-meta">2026.12 · coming soon</span></span>
             </a>
             <a class="event soon" href="https://jong980812.github.io/photos.html#neurips-2025" target="_blank" rel="noopener">
-                <span class="event-head"><b>NeurIPS 2025</b><span class="event-meta">2025.12 · coming soon</span></span>
+                <span class="event-head"><span class="event-name"><b>NeurIPS 2025</b><span class="tier">Top conference</span></span><span class="event-meta">2025.12 · coming soon</span></span>
             </a>
             <a class="event soon" href="https://jong980812.github.io/photos.html#iccv-2025" target="_blank" rel="noopener">
-                <span class="event-head"><b>ICCV 2025</b><span class="event-meta">2025.10 · coming soon</span></span>
+                <span class="event-head"><span class="event-name"><b>ICCV 2025</b><span class="tier">Top conference</span></span><span class="event-meta">2025.10 · coming soon</span></span>
+            </a>
+            <a class="event" href="https://jong980812.github.io/photos.html#cvpr-2025" target="_blank" rel="noopener">
+                <span class="event-head"><span class="event-name"><b>CVPR 2025</b><span class="tier">Top conference</span></span><span class="event-meta">🎸 Nashville · 2025.06 · 17 photos</span></span>
+                <span class="event-row">
+                    <img src="assets/img/photos/cvpr-2025/01.jpg" style="--r: 1.333" alt="Presenting PCBEAR" loading="lazy">
+                    <img src="assets/img/photos/cvpr-2025/02.jpg" style="--r: 1.181" alt="At the PCBEAR poster" loading="lazy">
+                    <img src="assets/img/photos/cvpr-2025/03.jpg" style="--r: 1.333" alt="A park in Nashville" loading="lazy">
+                    <img src="assets/img/photos/cvpr-2025/04.jpg" style="--r: 0.750" alt="At the IEEE Computer Society booth" loading="lazy">
+                </span>
             </a>
             <a class="event" href="https://jong980812.github.io/photos.html#kccv-2024" target="_blank" rel="noopener">
-                <span class="event-head"><b>KCCV 2024</b><span class="event-meta">Busan · 2024.08 · 3 photos</span></span>
+                <span class="event-head"><b>KCCV 2024</b><span class="event-meta">🌊 Busan · 2024.08 · 3 photos</span></span>
                 <span class="event-row">
                     <img src="assets/img/photos/kccv-2024/01.jpg" style="--r: 1.333" alt="CAST poster session" loading="lazy">
                     <img src="assets/img/photos/kccv-2024/02.jpg" style="--r: 1.333" alt="CAST oral presentation" loading="lazy">
@@ -438,7 +448,7 @@
                 </span>
             </a>
             <a class="event" href="https://jong980812.github.io/photos.html#ipiu-2024" target="_blank" rel="noopener">
-                <span class="event-head"><b>IPIU 2024</b><span class="event-meta">Jeju · 2024.01 · 3 photos</span></span>
+                <span class="event-head"><b>IPIU 2024</b><span class="event-meta">🍊 Jeju · 2024.01 · 3 photos</span></span>
                 <span class="event-row">
                     <img src="assets/img/photos/ipiu-2024/01.jpg" style="--r: 1.333" alt="Keynote session" loading="lazy">
                     <img src="assets/img/photos/ipiu-2024/02.jpg" style="--r: 0.850" alt="Jeju" loading="lazy">
@@ -454,7 +464,7 @@
                 </span>
             </a>
             <a class="event" href="https://jong980812.github.io/photos.html#neurips-2023" target="_blank" rel="noopener">
-                <span class="event-head"><b>NeurIPS 2023</b><span class="event-meta">New Orleans · 2023.12 · 14 photos</span></span>
+                <span class="event-head"><span class="event-name"><b>NeurIPS 2023</b><span class="tier">Top conference</span></span><span class="event-meta">🎷 New Orleans · 2023.12 · 14 photos</span></span>
                 <span class="event-row">
                     <img src="assets/img/photos/neurips-2023/01.jpg" style="--r: 1.333" alt="At the CAST poster" loading="lazy">
                     <img src="assets/img/photos/neurips-2023/02.jpg" style="--r: 1.333" alt="Dinner in New Orleans" loading="lazy">
@@ -478,6 +488,6 @@
             el.hidden = false;
         }, 10000);
     </script>
-    <script type="module" src="js/main.js?v=10"></script>
+    <script type="module" src="js/main.js?v=12"></script>
 </body>
 </html>
