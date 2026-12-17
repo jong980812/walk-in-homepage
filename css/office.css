@@ -748,6 +748,10 @@ body.is-focused .hint { display: none; }
 .event-name { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; }
 .city { display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
 .city-icon { font-size: 21px; line-height: 1; }
+.city-art { height: 24px; width: auto; display: block; }
+.city-art .sail { fill: #fff; stroke: #1c2b3a; stroke-width: 1.5; stroke-linejoin: round; }
+.city-art .base { fill: #ecd9b4; stroke: #1c2b3a; stroke-width: 1.3; stroke-linejoin: round; }
+.city-art .sea { fill: none; stroke: #6f9fe0; stroke-width: 1.6; stroke-linecap: round; }
 .tier { padding: 3px 6px; border: 1px solid currentColor; border-radius: 5px; color: var(--navy-500); font-size: 10px; font-weight: 600; line-height: 1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .event b { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; color: var(--heading); }
 .event-meta { font-size: 12.5px; color: var(--ink-soft); white-space: nowrap; }
