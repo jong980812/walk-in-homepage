@@ -30,7 +30,7 @@ const LABELS = {
     'news':         { side: 'top',   desc: 'Latest: 2 papers at NeurIPS 2026' },
     'physical-ai':  { side: 'right', desc: "What's next + my PhD search" },
     'contact':      { side: 'left',  desc: 'Email, GitHub, LinkedIn & CV' },
-    'photos':       { side: 'left',  desc: 'Albums · photos coming soon' },
+    'photos':       { side: 'left',  desc: 'Conferences & events' },
 };
 HOTSPOTS.forEach((h, i) => { h.index = i; h.kind = 'panel'; Object.assign(h, LABELS[h.id]); });
 export const DOOR = { id: 'door', label: '← Lobby', kind: 'exit', side: 'top', desc: 'Step back out to the entrance',
